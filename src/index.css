@@ -1,0 +1,40 @@
+@import "tailwindcss";
+
+/* Bigscreen's own font files, hotlinked from bigscreenvr.com (served with CORS *) */
+@font-face { font-family: "NeueHaas"; src: url("https://bigscreenvr.com/landing/assets/neuehaas-bold.ttf") format("truetype"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "NeueHaas"; src: url("https://bigscreenvr.com/landing/assets/neuehaas-roman.ttf") format("truetype"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Fragment Mono"; src: url("https://bigscreenvr.com/landing/assets/056-asset.ttf") format("truetype"); font-weight: 400; font-display: swap; }
+
+/* tokens from bigscreenvr.com's landing stylesheet */
+@theme {
+  --color-paper: #fcfcfd;
+  --color-violet: #4d1ef7;
+  --color-volt: #4000ff;
+  --color-ink: #0b0b0d;
+  --color-void: #050507;
+  --color-slate: #222425;
+  --color-steel: #787e81;
+  --color-fog: #969ca0;
+  --color-mist: #eef0f2;
+  --color-cord: #2b2d31;
+  --font-sans: "NeueHaas", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-mono: "Fragment Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+
+html { background: var(--color-paper); }
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+body { font-family: var(--font-sans); color: var(--color-ink); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+@layer base { h1, h2, h3 { text-wrap: balance; } }
+p { text-wrap: pretty; }
+.tnum { font-variant-numeric: tabular-nums; }
+::selection { background: var(--color-violet); color: #fff; }
+:focus-visible { outline: 3px solid var(--color-violet); outline-offset: 3px; border-radius: 6px; }
+@keyframes ticker { to { transform: translateX(-50%); } }
+.cut { clip-path: polygon(0 0, 100% 0, 100% calc(100% - 22px), calc(100% - 22px) 100%, 0 100%); }
+.cut-sm { clip-path: polygon(0 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%); }
+mark { background: color-mix(in srgb, var(--color-violet) 18%, transparent); color: inherit; padding: 0 .12em; border-radius: 3px; }
+mark.old { background: #ffe1e1; text-decoration: line-through; text-decoration-color: #e5484d; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
